@@ -2,7 +2,7 @@
 
 This small project renders a horizontal timeline in the browser and lets you import/export tasks via CSV and download a PNG of the result.
 
-![Timeline](timeline-2026-03-29.png)
+![Timeline](timeline-2026-03-30_result.png)
 
 ### Files in this repository
 - `timeline.html` — Single-file web app (HTML + JS) that draws the timeline on a canvas and provides import/export controls.
