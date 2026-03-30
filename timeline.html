@@ -101,7 +101,7 @@
                     <div>
                         <label class="block text-sm font-medium text-slate-600 mb-2">Height (Positive = Above, Negative = Below)</label>
                         <div class="flex items-center gap-4">
-                            <input id="task-height" type="range" min="-5" max="5" step="0.5" value="1.5" class="flex-1 accent-sky-500">
+                            <input id="task-height" type="range" min="-4" max="4" step="0.5" value="1.5" class="flex-1 accent-sky-500">
                             <span id="height-value" class="font-mono text-2xl font-semibold w-14 text-center">+1.5</span>
                         </div>
                     </div>
@@ -261,7 +261,7 @@
             const paddingRight = 120;
             const lineY = H / 2 + 15;
 
-            const colors = ["#22d3ee", "#10b981"];
+            const colors = ["#6ECAD0", "#9AD65A", "#F4D13D", "#F29B66", "#E7A0C9", "#CFA3E6"];
             const totalWidth = W - paddingLeft - paddingRight;
 
             let current = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
@@ -276,7 +276,7 @@
                 const x2 = paddingLeft + progressEnd * totalWidth;
 
                 if (x2 > x1) {
-                    ctx.strokeStyle = colors[(current.getMonth() % 2)];
+                    ctx.strokeStyle = colors[(current.getMonth() % 6)];
                     ctx.lineWidth = 24;
                     ctx.lineCap = "round";
                     ctx.beginPath();
@@ -317,8 +317,8 @@
                 const x = paddingLeft + progress * totalWidth;
                 const yOffset = -task.height * 48;
 
-                ctx.strokeStyle = "#1e2937";
-                ctx.lineWidth = 6;
+                ctx.strokeStyle = "#969696";
+                ctx.lineWidth = 2;
                 ctx.beginPath();
 				if(task.height>0){
 					ctx.moveTo(x, lineY - 10);
@@ -330,19 +330,26 @@
                 ctx.stroke();
 
                 ctx.fillStyle = task.height >= 0 ? "#C778FF" : "#ED78FF";
-                ctx.strokeStyle = "#1e2937";
+                ctx.strokeStyle = "#969696";
                 ctx.lineWidth = 5;
                 ctx.beginPath();
                 ctx.arc(x, lineY + yOffset, 16, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
 
-                ctx.fillStyle = "#1e2937";
+                ctx.fillStyle = "black";
                 ctx.font = `600 ${labelFontSize}px Inter`;
                 ctx.textAlign = "left";
                 ctx.textBaseline = "middle";
                 const textY = lineY + yOffset + (task.height >= 0 ? -48 : 48);
-                ctx.fillText(task.text, x, textY);
+                const dateStr = task.timestamp.toLocaleDateString('en-GB', {
+					day: '2-digit',
+					month: 'short'
+				});
+
+				const fullText = `${task.text} (${dateStr})`;
+
+				ctx.fillText(fullText, x, textY);
             });
         }
 
