@@ -48,14 +48,5 @@ task_text,timestamp,height
 "task 5","2026-04-10T03:00:00.000Z",-3
 ```
 
-### Tips and troubleshooting
-- If your CSV import doesn't show tasks, check the console (DevTools) for parse errors and ensure timestamps parse to valid dates.
-- Use the Start/End date controls to set the visible range before rendering the timeline if tasks fall outside the default range.
-- Exported CSV uses ISO timestamps so re-importing preserves ordering and times.
-
-### License & Contact
-This project has no license file in the repo. If you want a permissive license, consider adding an `MIT` or `Apache-2.0` license file.
-
-If you want me to expand this README with usage screenshots, a contributor guide, or automated tests, tell me which you'd like next.
 # timeline_creator
 timeline_creator
