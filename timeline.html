@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Timeline Creator</title>
+    <title>Free Timeline Creator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
@@ -32,40 +32,29 @@
     <div class="max-w-7xl mx-auto p-2">
         <div class="flex items-center justify-between mb-8">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-sky-500 rounded-2xl flex items-center justify-center text-white text-3xl">O</div>
-                <h1 class="text-4xl font-semibold tracking-tight text-white">Timeline Creator</h1>
+                <h1 class="text-4xl font-semibold tracking-tight text-white">Free Timeline Creator</h1>
             </div>
         </div>
 
-        <!-- Timeline Preview อยู่ด้านบน -->
         <div class="timeline-container p-0 mb-10">
             <div class="flex justify-between items-center p-8 mb-6">
-                <h2 id="timeline-title" class="text-3xl font-semibold">Project Timeline</h2>
-                <button onclick="downloadPNG()" 
-                        class="flex items-center gap-2 text-slate-500 hover:text-slate-700 text-lg">
+                <h2 id="timeline-title" class="text-3xl font-semibold text-slate-800">Project Timeline</h2>
+                <button onclick="downloadPNG()" class="flex items-center gap-2 text-slate-500 hover:text-slate-700 text-lg">
                     📥 Download as PNG
                 </button>
             </div>
             <div class="canvas-wrapper">
-                <canvas id="timeline-canvas" 
-                        width="1650" 
-                        height="480" 
-                        class="mx-auto block"
-                        style="width: 100%; max-width: 1650px;">
-                </canvas>
+                <canvas id="timeline-canvas" width="1650" height="1000" class="mx-auto block" style="width: 100%; max-width: 1650px;"></canvas>
             </div>
         </div>
 
-        <!-- Controls อยู่ด้านล่าง -->
         <div class="bg-white rounded-3xl shadow-xl p-10">
             <h2 class="text-2xl font-semibold mb-6">1. Import Tasks from CSV</h2>
             <div class="border-2 border-dashed border-slate-300 rounded-3xl p-8 text-center mb-8">
                 <input type="file" id="csv-upload" accept=".csv" class="hidden">
-                <button onclick="document.getElementById('csv-upload').click()" 
-                        class="px-6 py-3 bg-slate-100 hover:bg-slate-200 rounded-2xl font-medium">
+                <button onclick="document.getElementById('csv-upload').click()" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 rounded-2xl font-medium">
                     📤 Upload CSV File
                 </button>
-                <p class="text-xs text-slate-500 mt-3">Supports start_date, end_date + tasks</p>
             </div>
 
             <h2 class="text-2xl font-semibold mb-6">2. Create Main Timeline</h2>
@@ -80,26 +69,30 @@
                 </div>
             </div>
 
-            <button onclick="createMainTimeline()" 
-                    class="w-full bg-sky-500 hover:bg-sky-600 text-white font-semibold py-4 rounded-3xl text-lg mb-8">
+            <button onclick="createMainTimeline()" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-semibold py-4 rounded-3xl text-lg mb-8">
                 CREATE / UPDATE MAIN TIMELINE
             </button>
 
-            <div class="mb-10">
+            <div class="mb-10 text-slate-800">
                 <label class="block text-sm font-medium text-slate-600 mb-3">Task Label Text Size: <span id="size-value" class="font-mono font-semibold">18px</span></label>
                 <input id="text-size" type="range" min="10" max="56" value="18" step="2" class="w-full accent-sky-500">
             </div>
 
-            <h2 class="text-2xl font-semibold mb-6">3. Add New Task</h2>
-            <div class="space-y-5">
-                <input id="task-text" type="text" placeholder="Task description" 
-                       class="w-full px-4 py-3 border border-slate-300 rounded-2xl focus:outline-none focus:border-sky-500">
+            <h2 class="text-2xl font-semibold mb-6">3. Add New Task (Single Date or Range)</h2>
+            <div class="space-y-5 text-slate-800">
+                <input id="task-text" type="text" placeholder="Task description" class="w-full px-4 py-3 border border-slate-300 rounded-2xl focus:outline-none focus:border-sky-500">
 
-                <div class="grid grid-cols-2 gap-4">
-                    <input id="task-timestamp" type="datetime-local" 
-                           class="w-full px-4 py-3 border border-slate-300 rounded-2xl focus:outline-none focus:border-sky-500">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-slate-600 mb-2">Height (Positive = Above, Negative = Below)</label>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Start Date/Time</label>
+                        <input id="task-timestamp" type="datetime-local" class="w-full px-4 py-3 border border-slate-300 rounded-2xl focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">End Date (Optional)</label>
+                        <input id="task-end-timestamp" type="datetime-local" class="w-full px-4 py-3 border border-slate-300 rounded-2xl focus:outline-none focus:border-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Height Level (±)</label>
                         <div class="flex items-center gap-4">
                             <input id="task-height" type="range" min="-4" max="4" step="0.5" value="1.5" class="flex-1 accent-sky-500">
                             <span id="height-value" class="font-mono text-2xl font-semibold w-14 text-center">+1.5</span>
@@ -107,22 +100,20 @@
                     </div>
                 </div>
 
-                <button onclick="addTask()" 
-                        class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-4 rounded-3xl text-lg">
-                    + ADD TASK
+                <button onclick="addTask()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-4 rounded-3xl text-lg">
+                    + ADD TO TIMELINE
                 </button>
             </div>
 
             <div class="mt-10">
                 <div class="flex justify-between mb-3">
-                    <h3 class="font-semibold">Tasks (<span id="task-count">0</span>)</h3>
-                    <button onclick="clearAllTasks()" class="text-red-500 text-sm">Clear All</button>
+                    <h3 class="font-semibold text-slate-800">Tasks (<span id="task-count">0</span>)</h3>
+                    <button onclick="clearAllTasks()" class="text-red-500 text-sm hover:underline">Clear All</button>
                 </div>
                 <div id="task-list" class="max-h-96 overflow-auto space-y-2"></div>
             </div>
 
-            <button onclick="saveTimelineAsCSV()" 
-                    class="mt-8 w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-4 rounded-3xl text-lg flex items-center justify-center gap-2">
+            <button onclick="saveTimelineAsCSV()" class="mt-8 w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-4 rounded-3xl text-lg flex items-center justify-center gap-2 transition-all">
                 💾 Save as CSV
             </button>
         </div>
@@ -135,10 +126,25 @@
         let labelFontSize = 18;
         let canvas, ctx;
 
+        // รูปแบบสั้นสำหรับ Canvas: 15 Mar
+        function formatDateShort(date) {
+            return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+        }
+
+        // รูปแบบเต็มสำหรับ List/Title: 15 Mar 2026
+        function formatDateFull(date) {
+            return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
         document.getElementById("text-size").addEventListener("input", function() {
             labelFontSize = parseInt(this.value);
             document.getElementById("size-value").textContent = labelFontSize + "px";
             renderCanvas();
+        });
+
+        document.getElementById("task-height").addEventListener("input", function() {
+            const val = parseFloat(this.value);
+            document.getElementById("height-value").textContent = val >= 0 ? "+" + val : val;
         });
 
         document.getElementById('csv-upload').addEventListener('change', function(e) {
@@ -149,7 +155,6 @@
                 const rows = event.target.result.trim().split('\n');
                 tasks = [];
                 let importedStart = null, importedEnd = null;
-
                 for (let row of rows) {
                     const cols = row.split(',');
                     if (cols[0].toLowerCase() === "start_date" && cols[1]) importedStart = new Date(cols[1]);
@@ -157,44 +162,53 @@
                     else if (cols.length >= 3 && cols[0].toLowerCase() !== "task_text") {
                         const text = cols[0].replace(/^"|"$/g, '').trim();
                         const ts = new Date(cols[1].replace(/^"|"$/g, '').trim());
-                        const h = parseFloat(cols[2]);
+                        const endTsVal = cols[2] && cols[2] !== "null" ? new Date(cols[2].replace(/^"|"$/g, '').trim()) : null;
+                        const h = parseFloat(cols[3]);
                         if (text && !isNaN(ts.getTime())) {
-                            tasks.push({id: Date.now(), text, timestamp: ts, height: isNaN(h) ? 1.5 : h});
+                            tasks.push({
+                                id: Date.now() + Math.random(), 
+                                text, 
+                                timestamp: ts, 
+                                endTimestamp: (endTsVal && !isNaN(endTsVal.getTime())) ? endTsVal : null,
+                                height: isNaN(h) ? 1.5 : h
+                            });
                         }
                     }
                 }
-
                 if (importedStart) startDate = importedStart;
                 if (importedEnd) endDate = importedEnd;
-
-                document.getElementById("start-date").value = startDate.toISOString().split('T')[0];
-                document.getElementById("end-date").value = endDate.toISOString().split('T')[0];
-                document.getElementById("timeline-title").innerHTML = `Timeline: ${startDate.toLocaleDateString()} — ${endDate.toLocaleDateString()}`;
-
-                updateTaskList();
+                syncInputs();
                 renderCanvas();
+                updateTaskList();
             };
             reader.readAsText(file);
         });
 
+        function syncInputs() {
+            document.getElementById("start-date").value = startDate.toISOString().split('T')[0];
+            document.getElementById("end-date").value = endDate.toISOString().split('T')[0];
+            document.getElementById("timeline-title").innerHTML = `Timeline: ${formatDateFull(startDate)} — ${formatDateFull(endDate)}`;
+        }
+
         function createMainTimeline() {
             const s = document.getElementById("start-date").value;
             const e = document.getElementById("end-date").value;
-            if (!s || !e) return alert("Please select start and end dates");
+            if (!s || !e) return alert("Please select dates");
             startDate = new Date(s);
             endDate = new Date(e);
-            document.getElementById("timeline-title").innerHTML = `Timeline: ${startDate.toLocaleDateString()} — ${endDate.toLocaleDateString()}`;
+            syncInputs();
             renderCanvas();
         }
 
         function addTask() {
             const text = document.getElementById("task-text").value.trim();
             const ts = document.getElementById("task-timestamp").value;
+            const endTs = document.getElementById("task-end-timestamp").value;
             const height = parseFloat(document.getElementById("task-height").value);
-            if (!text || !ts) return alert("Task text and timestamp are required");
-
-            tasks.push({id: Date.now(), text, timestamp: new Date(ts), height});
+            if (!text || !ts) return alert("Task name and start date are required");
+            tasks.push({ id: Date.now(), text, timestamp: new Date(ts), endTimestamp: endTs ? new Date(endTs) : null, height });
             document.getElementById("task-text").value = "";
+            document.getElementById("task-end-timestamp").value = "";
             updateTaskList();
             renderCanvas();
         }
@@ -204,166 +218,103 @@
             container.innerHTML = "";
             document.getElementById("task-count").textContent = tasks.length;
             tasks.sort((a,b) => a.timestamp - b.timestamp);
-
             tasks.forEach((task, i) => {
                 const div = document.createElement("div");
-                div.className = "flex justify-between items-center bg-slate-50 p-4 rounded-2xl group";
-                div.innerHTML = `
-                    <div>
-                        <span class="font-medium">${task.text}</span><br>
-                        <span class="text-sm text-slate-500">${task.timestamp.toLocaleString()}</span>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <span class="font-mono text-xl font-semibold ${task.height >= 0 ? 'text-cyan-500' : 'text-red-500'}">
-                            ${task.height >= 0 ? '+' : ''}${task.height}
-                        </span>
-                        <button onclick="deleteTask(${i})" class="text-red-500 opacity-0 group-hover:opacity-100">✕</button>
-                    </div>
-                `;
+                div.className = "flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-transparent hover:border-slate-200 transition-all";
+                const dateDisplay = task.endTimestamp 
+                    ? `${formatDateFull(task.timestamp)} → ${formatDateFull(task.endTimestamp)}`
+                    : formatDateFull(task.timestamp);
+                div.innerHTML = `<div><span class="font-medium text-slate-800">${task.text}</span><br><span class="text-xs text-slate-500">${dateDisplay}</span></div>
+                    <div class="flex items-center gap-4"><span class="font-mono text-xl font-semibold ${task.height >= 0 ? 'text-cyan-500' : 'text-red-500'}">${task.height >= 0 ? '+' : ''}${task.height}</span>
+                    <button onclick="deleteTask(${i})" class="text-red-400 hover:text-red-600 px-2 text-xl">✕</button></div>`;
                 container.appendChild(div);
             });
         }
 
         function deleteTask(i) { tasks.splice(i, 1); updateTaskList(); renderCanvas(); }
-        function clearAllTasks() {
-            if (confirm("Clear all tasks?")) { tasks = []; updateTaskList(); renderCanvas(); }
-        }
-
-        function saveTimelineAsCSV() {
-            if (tasks.length === 0) return alert("No tasks to save!");
-            let csv = `start_date,${startDate.toISOString().split('T')[0]}\n`;
-            csv += `end_date,${endDate.toISOString().split('T')[0]}\n`;
-            csv += "task_text,timestamp,height\n";
-            tasks.forEach(t => {
-                csv += `"${t.text.replace(/"/g,'""')}","${t.timestamp.toISOString()}",${t.height}\n`;
-            });
-            const blob = new Blob([csv], {type: "text/csv"});
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url; a.download = `timeline-${new Date().toISOString().slice(0,10)}.csv`; a.click();
-        }
-
-        function downloadPNG() {
-            const link = document.createElement("a");
-            link.download = `timeline-${new Date().toISOString().slice(0,10)}.png`;
-            link.href = canvas.toDataURL("image/png");
-            link.click();
-        }
+        function clearAllTasks() { if (confirm("Clear all tasks?")) { tasks = []; updateTaskList(); renderCanvas(); } }
 
         function renderCanvas() {
             canvas = document.getElementById("timeline-canvas");
             ctx = canvas.getContext("2d");
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const W = canvas.width;
-            const H = canvas.height;
-            const paddingLeft = 100;
-            const paddingRight = 120;
-            const lineY = H / 2 + 15;
-
-            const colors = ["#6ECAD0", "#9AD65A", "#F4D13D", "#F29B66", "#E7A0C9", "#CFA3E6"];
+            const W = canvas.width, H = canvas.height, paddingLeft = 100, paddingRight = 120, lineY = H / 2 + 30;
+            const monthColors = ["#6ECAD0", "#9AD65A", "#F4D13D", "#F29B66", "#E7A0C9", "#CFA3E6"];
             const totalWidth = W - paddingLeft - paddingRight;
 
+            // 1. Month Axis
             let current = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
             while (current <= endDate) {
                 const nextMonth = new Date(current.getFullYear(), current.getMonth() + 1, 1);
                 const segmentEnd = nextMonth > endDate ? endDate : nextMonth;
-
-                const progressStart = (Math.max(current.getTime(), startDate.getTime()) - startDate.getTime()) / (endDate - startDate);
-                const progressEnd = (Math.min(segmentEnd.getTime(), endDate.getTime()) - startDate.getTime()) / (endDate - startDate);
-
-                const x1 = paddingLeft + progressStart * totalWidth;
-                const x2 = paddingLeft + progressEnd * totalWidth;
-
+                const pStart = (Math.max(current.getTime(), startDate.getTime()) - startDate.getTime()) / (endDate - startDate);
+                const pEnd = (Math.min(segmentEnd.getTime(), endDate.getTime()) - startDate.getTime()) / (endDate - startDate);
+                const x1 = paddingLeft + pStart * totalWidth, x2 = paddingLeft + pEnd * totalWidth;
                 if (x2 > x1) {
-                    ctx.strokeStyle = colors[(current.getMonth() % 6)];
-                    ctx.lineWidth = 24;
-                    ctx.lineCap = "round";
-                    ctx.beginPath();
-                    ctx.moveTo(x1, lineY);
-                    ctx.lineTo(x2, lineY);
-                    ctx.stroke();
-
+                    ctx.strokeStyle = monthColors[(current.getMonth() % monthColors.length)];
+                    ctx.lineWidth = 24; ctx.lineCap = "round";
+                    ctx.beginPath(); ctx.moveTo(x1, lineY); ctx.lineTo(x2, lineY); ctx.stroke();
                     const midX = (x1 + x2) / 2;
                     const labelText = current.toLocaleString('en-US', { month: 'short' }).toUpperCase() + " " + current.getFullYear();
                     ctx.font = "600 15px Inter";
-                    const textWidth = ctx.measureText(labelText).width;
-
-                    ctx.fillStyle = "white";
-                    ctx.strokeStyle = "#1e2937";
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.roundRect(midX - textWidth/2 - 14, lineY - 14, textWidth + 28, 28, 8);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    ctx.fillStyle = "#1e2937";
-                    ctx.textAlign = "center";
-                    ctx.textBaseline = "middle";
-                    ctx.fillText(labelText, midX, lineY + 1);
+                    const textW = ctx.measureText(labelText).width;
+                    ctx.fillStyle = "white"; ctx.strokeStyle = "#1e2937"; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.roundRect(midX - textW/2 - 14, lineY - 14, textW + 28, 28, 8); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "#1e2937"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(labelText, midX, lineY + 1);
                 }
                 current = nextMonth;
             }
 
+            // Arrow
             ctx.fillStyle = "#22d3ee";
-            ctx.beginPath();
-            ctx.moveTo(W - paddingRight - 20, lineY - 28);
-            ctx.lineTo(W - paddingRight + 32, lineY);
-            ctx.lineTo(W - paddingRight - 20, lineY + 28);
-            ctx.fill();
+            ctx.beginPath(); ctx.moveTo(W - paddingRight - 20, lineY - 28); ctx.lineTo(W - paddingRight + 32, lineY); ctx.lineTo(W - paddingRight - 20, lineY + 28); ctx.fill();
 
+            // 2. Draw Tasks
             tasks.forEach(task => {
-                const progress = Math.max(0, Math.min(1, (task.timestamp - startDate) / (endDate - startDate)));
-                const x = paddingLeft + progress * totalWidth;
-                const yOffset = -task.height * 48;
+                const xStart = paddingLeft + Math.max(0, Math.min(1, (task.timestamp - startDate) / (endDate - startDate))) * totalWidth;
+                const taskY = lineY + (-task.height * 48);
+                const isRange = task.endTimestamp && task.endTimestamp > task.timestamp;
 
-                ctx.strokeStyle = "#969696";
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-				if(task.height>0){
-					ctx.moveTo(x, lineY - 10);
-					ctx.lineTo(x, lineY + yOffset);
-				}else{
-					ctx.moveTo(x, lineY + 10);
-					ctx.lineTo(x, lineY + yOffset);
-				}
-                ctx.stroke();
-
-                ctx.fillStyle = task.height >= 0 ? "#C778FF" : "#ED78FF";
-                ctx.strokeStyle = "#969696";
-                ctx.lineWidth = 5;
-                ctx.beginPath();
-                ctx.arc(x, lineY + yOffset, 16, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = "black";
-                ctx.font = `600 ${labelFontSize}px Inter`;
-                ctx.textAlign = "left";
-                ctx.textBaseline = "middle";
-                const textY = lineY + yOffset + (task.height >= 0 ? -48 : 48);
-                const dateStr = task.timestamp.toLocaleDateString('en-GB', {
-					day: '2-digit',
-					month: 'short'
-				});
-
-				const fullText = `${task.text} (${dateStr})`;
-
-				ctx.fillText(fullText, x, textY);
+                if (isRange) {
+                    const xEnd = paddingLeft + Math.max(0, Math.min(1, (task.endTimestamp - startDate) / (endDate - startDate))) * totalWidth;
+                    const barW = Math.max(xEnd - xStart, 30);
+                    ctx.fillStyle = task.height >= 0 ? "#C778FF" : "#ED78FF";
+                    ctx.beginPath(); ctx.roundRect(xStart, taskY - 15, barW, 30, 15); ctx.fill();
+                    ctx.fillStyle = "black"; ctx.font = `600 ${labelFontSize}px Inter`; ctx.textAlign = "center";
+                    ctx.fillText(task.text, xStart + (barW/2), taskY - 30);
+                    ctx.font = "400 12px Inter"; ctx.fillStyle = "#64748b";
+                    // แบบช่วง: 15 Mar - 20 Mar
+                    ctx.fillText(`${formatDateShort(task.timestamp)} - ${formatDateShort(task.endTimestamp)}`, xStart + (barW/2), taskY + 30);
+                } else {
+                    ctx.strokeStyle = "#969696"; ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    if(task.height > 0){ ctx.moveTo(xStart, lineY - 10); ctx.lineTo(xStart, taskY); } 
+                    else { ctx.moveTo(xStart, lineY + 10); ctx.lineTo(xStart, taskY); }
+                    ctx.stroke();
+                    ctx.fillStyle = task.height >= 0 ? "#C778FF" : "#ED78FF"; ctx.strokeStyle = "#969696"; ctx.lineWidth = 5;
+                    ctx.beginPath(); ctx.arc(xStart, taskY, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = "black"; ctx.font = `600 ${labelFontSize}px Inter`; ctx.textAlign = "left";
+                    const tY = taskY + (task.height >= 0 ? -48 : 48);
+                    // แบบจุดเดียว: Task Name (15 Mar)
+                    ctx.fillText(`${task.text} (${formatDateShort(task.timestamp)})`, xStart, tY);
+                }
             });
         }
 
-        document.getElementById("task-height").addEventListener("input", function() {
-            const val = parseFloat(this.value);
-            document.getElementById("height-value").textContent = val >= 0 ? "+" + val : val;
-        });
+        function saveTimelineAsCSV() {
+            let csv = `start_date,${startDate.toISOString()}\nend_date,${endDate.toISOString()}\ntask_text,start_timestamp,end_timestamp,height\n`;
+            tasks.forEach(t => csv += `"${t.text}","${t.timestamp.toISOString()}","${t.endTimestamp ? t.endTimestamp.toISOString() : ''}",${t.height}\n`);
+            const b = new Blob([csv], {type: "text/csv"});
+            const u = URL.createObjectURL(b);
+            const a = document.createElement("a"); a.href = u; a.download = `timeline.csv`; a.click();
+        }
 
-        window.onload = () => {
-            document.getElementById("start-date").value = "2026-03-01";
-            document.getElementById("end-date").value = "2026-03-31";
-            document.getElementById("task-timestamp").value = "2026-03-15T10:00";
-            renderCanvas();
-        };
+        function downloadPNG() {
+            const link = document.createElement("a"); link.download = `timeline.png`;
+            link.href = canvas.toDataURL("image/png"); link.click();
+        }
+
+        window.onload = () => { syncInputs(); renderCanvas(); };
     </script>
 </body>
 </html>
